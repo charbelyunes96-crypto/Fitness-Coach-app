@@ -1,15 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const WEBHOOK_URL = "https://itkeepers.app.n8n.cloud/webhook/fitness-coach";
+
 export async function POST(request: NextRequest) {
-  const webhookUrl = process.env.N8N_WEBHOOK_URL;
-
-  if (!webhookUrl) {
-    return NextResponse.json(
-      { error: "Webhook URL not configured" },
-      { status: 500 }
-    );
-  }
-
   try {
     const body = await request.json();
     const { message, sessionId } = body;
@@ -28,7 +21,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const n8nResponse = await fetch(webhookUrl, {
+    const n8nResponse = await fetch(WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message, sessionId }),
